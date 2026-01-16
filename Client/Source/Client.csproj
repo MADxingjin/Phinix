@@ -1,19 +1,13 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{EE778185-FDC1-401F-80ED-5FCA6166DD4D}</ProjectGuid>
+    <TargetFramework>net472</TargetFramework>
     <OutputType>Library</OutputType>
-    <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>PhinixClient</RootNamespace>
     <AssemblyName>PhinixClient</AssemblyName>
-    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
-    <FileAlignment>512</FileAlignment>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <Configurations>Debug 1.3;Debug 1.4;Debug 1.5;Debug 1.6;Release 1.3;Release 1.4;Release 1.5;Release 1.6;TravisCI</Configurations>
   </PropertyGroup>
   <Choose>
-    <!-- Travis doesn't need a game version so substitute one in -->
     <When Condition="!$(Configuration.Contains(' ')) Or '$(Configuration)' == 'TravisCI' ">
       <PropertyGroup>
         <GameVersion>Any</GameVersion>
@@ -37,110 +31,15 @@
       </PropertyGroup>
     </Otherwise>
   </Choose>
-  <PropertyGroup Condition=" $(Configuration.StartsWith('Debug')) And '$(Platform)' == 'AnyCPU' ">
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <Optimize>false</Optimize>
-    <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-  </PropertyGroup>
-  <PropertyGroup Condition=" $(Configuration.StartsWith('Release')) And '$(Platform)' == 'AnyCPU' ">
-    <DebugType>pdbonly</DebugType>
-    <Optimize>true</Optimize>
-    <OutputPath>bin\Release\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-  </PropertyGroup>
-  <PropertyGroup>
-    <SignAssembly>false</SignAssembly>
-  </PropertyGroup>
   <PropertyGroup>
     <AssemblyOriginatorKeyFile>
     </AssemblyOriginatorKeyFile>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="0Harmony, Version=2.3.6.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\.nuget\Lib.Harmony.2.3.6\lib\net472\0Harmony.dll</HintPath>
-    </Reference>
-    <Reference Include="Assembly-CSharp">
-      <HintPath>$(RimWorldDepDir)\Assembly-CSharp.dll</HintPath>
-    </Reference>
-    <Reference Include="mscorlib" />
-    <Reference Include="System" />
     <Reference Include="System.Configuration" />
-    <Reference Include="System.Core" />
-    <Reference Include="System.Numerics" />
     <Reference Include="System.Runtime.InteropServices.RuntimeInformation" />
-    <Reference Include="System.Xml.Linq" />
-    <Reference Include="System.Xml" />
-    <Reference Include="UnityEngine">
-      <HintPath>$(RimWorldDepDir)\UnityEngine.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null">
-      <HintPath>$(RimWorldDepDir)\UnityEngine.CoreModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.IMGUIModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null">
-      <HintPath>$(RimWorldDepDir)\UnityEngine.IMGUIModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.InputLegacyModule">
-      <HintPath>$(RimWorldDepDir)\UnityEngine.InputLegacyModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.TextRenderingModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null">
-      <HintPath>$(RimWorldDepDir)\UnityEngine.TextRenderingModule.dll</HintPath>
-    </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="BlockedUsersChangedEventArgs.cs" />
-    <Compile Include="GUI\GUIUtils.cs" />
-    <Compile Include="LegacySettings.cs" />
-    <Compile Include="Patches\RootPatch.cs" />
-    <Compile Include="Settings.cs" />
-    <Compile Include="UIChatMessage.cs" />
-    <Compile Include="Client.cs" />
-    <Compile Include="GUI\Basic Widgets\BlankWidget.cs" />
-    <Compile Include="GUI\Basic Widgets\ButtonWidget.cs" />
-    <Compile Include="GUI\Basic Widgets\CheckboxLabeledWidget.cs" />
-    <Compile Include="GUI\Basic Widgets\FittedTextureWidget.cs" />
-    <Compile Include="GUI\Basic Widgets\PlaceholderWidget.cs" />
-    <Compile Include="GUI\Basic Widgets\SpacerWidget.cs" />
-    <Compile Include="GUI\Basic Widgets\TextFieldWidget.cs" />
-    <Compile Include="GUI\Basic Widgets\TextWidget.cs" />
-    <Compile Include="GUI\Basic Widgets\ThingIconWidget.cs" />
-    <Compile Include="GUI\Compound Widgets\ChatMessageList.cs" />
-    <Compile Include="GUI\Compound Widgets\DynamicTextWidget.cs" />
-    <Compile Include="GUI\Compound Widgets\ItemStackRow.cs" />
-    <Compile Include="GUI\Compound Widgets\TradeList.cs" />
-    <Compile Include="GUI\Compound Widgets\UserList.cs" />
-    <Compile Include="GUI\Containers\ConditionalContainer.cs" />
-    <Compile Include="GUI\Containers\Container.cs" />
-    <Compile Include="GUI\Containers\HeightContainer.cs" />
-    <Compile Include="GUI\Containers\HorizontalFlexContainer.cs" />
-    <Compile Include="GUI\Containers\HorizontalScrollContainer.cs" />
-    <Compile Include="GUI\Containers\MinimumContainer.cs" />
-    <Compile Include="GUI\Containers\VerticalScrollContainer.cs" />
-    <Compile Include="GUI\Containers\TabContainerEntry.cs" />
-    <Compile Include="GUI\Containers\TabsContainer.cs" />
-    <Compile Include="GUI\Containers\VerticalFlexContainer.cs" />
-    <Compile Include="GUI\Containers\VerticalPaddedContainer.cs" />
-    <Compile Include="GUI\Displayable.cs" />
-    <Compile Include="GUI\Windows and panels\CredentialsWindow.cs" />
-    <Compile Include="GUI\Windows and panels\ServerTab.cs" />
-    <Compile Include="GUI\Windows and panels\ServerTabButtonWorker.cs" />
-    <Compile Include="GUI\Windows and panels\SettingsWindow.cs" />
-    <Compile Include="GUI\Windows and panels\TradeWindow.cs" />
-    <Compile Include="PendingThings.cs" />
-    <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="StackedThings.cs" />
-    <Compile Include="TradingThingConverter.cs" />
-    <Compile Include="UIChatMessageEventArgs.cs" />
-    <Compile Include="UICompleteTradeEventArgs.cs" />
-    <Compile Include="UICreateTradeEventArgs.cs" />
-    <Compile Include="UITradesSyncedEventArgs.cs" />
-    <Compile Include="UITradeUpdateEventArgs.cs" />
-    <Compile Include="UnknownItem.cs" />
     <Content Include="..\About\**">
       <Link>About\%(RecursiveDir)%(Filename)%(Extension)</Link>
     </Content>
@@ -152,39 +51,19 @@
     </Content>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\Common\Authentication\Authentication.csproj">
-      <Project>{E983D5C7-A573-44E4-A8BB-D5A9D78EA538}</Project>
-      <Name>Authentication</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\Common\Chat\Chat.csproj">
-      <Project>{c6b36f14-16e8-4eeb-b1b3-5e8e96fa8dec}</Project>
-      <Name>Chat</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\Common\Connections\Connections.csproj">
-      <Project>{38cb6bed-e751-42fe-a847-c0ddd482ac62}</Project>
-      <Name>Connections</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\Common\Trading\Trading.csproj">
-      <Project>{b63ede99-90e5-47b5-8411-0d1d3eb97adb}</Project>
-      <Name>Trading</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\Common\UserManagement\UserManagement.csproj">
-      <Project>{4e8c099f-dcab-418a-a2fe-2705a7065ec3}</Project>
-      <Name>UserManagement</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\Common\Utils\Utils.csproj">
-      <Project>{b6ff1583-c75a-42c1-9b75-2b16215a0cf7}</Project>
-      <Name>Utils</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\Dependencies\protobuf\csharp\src\Google.Protobuf\Google.Protobuf.csproj">
-      <Project>{d5bbfa59-db31-40f8-a8bf-7333be984316}</Project>
-      <Name>Google.Protobuf</Name>
-    </ProjectReference>
+    <PackageReference Include="Google.Protobuf" />
+    <PackageReference Include="Krafs.Rimworld.Ref" />
+    <PackageReference Include="Lib.Harmony" />
+    <PackageReference Include="LiteNetLib" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="packages.config" />
+    <ProjectReference Include="..\..\Common\Authentication\Authentication.csproj" />
+    <ProjectReference Include="..\..\Common\Chat\Chat.csproj" />
+    <ProjectReference Include="..\..\Common\Connections\Connections.csproj" />
+    <ProjectReference Include="..\..\Common\Trading\Trading.csproj" />
+    <ProjectReference Include="..\..\Common\UserManagement\UserManagement.csproj" />
+    <ProjectReference Include="..\..\Common\Utils\Utils.csproj" />
   </ItemGroup>
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="Clean">
     <RemoveDir Directories="$(SolutionDir)\Client\Common\Assemblies\" />
     <RemoveDir Directories="$(SolutionDir)\Client\$(GameVersion)\Assemblies\" />

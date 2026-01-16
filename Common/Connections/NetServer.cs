@@ -52,7 +52,6 @@ namespace Connections
         public NetServer(IPEndPoint endpoint, int maxConnections)
         {
             this.Endpoint = endpoint;
-            
             this.server = new NetManager(listener, maxConnections, "Phinix")
             {
                 PingInterval = 5000,

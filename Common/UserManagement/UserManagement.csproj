@@ -1,61 +1,10 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{4E8C099F-DCAB-418A-A2FE-2705A7065EC3}</ProjectGuid>
+    <TargetFramework>net472</TargetFramework>
     <OutputType>Library</OutputType>
-    <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>UserManagement</RootNamespace>
-    <AssemblyName>UserManagement</AssemblyName>
-    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
-    <FileAlignment>512</FileAlignment>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <Configurations>Debug 1.3;Debug 1.4;Debug 1.5;Debug 1.6;Release 1.3;Release 1.4;Release 1.5;Release 1.6;TravisCI</Configurations>
   </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <PlatformTarget>AnyCPU</PlatformTarget>
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <Optimize>false</Optimize>
-    <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <PlatformTarget>AnyCPU</PlatformTarget>
-    <DebugType>pdbonly</DebugType>
-    <Optimize>true</Optimize>
-    <OutputPath>bin\Release\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-  </PropertyGroup>
-  <ItemGroup>
-    <Reference Include="mscorlib" />
-    <Reference Include="System" />
-    <Reference Include="System.Core" />
-  </ItemGroup>
-  <ItemGroup>
-    <Compile Include="ClientUserManager.cs" />
-    <Compile Include="LoginEventArgs.cs" />
-    <Compile Include="Packets\compiled\LoginFailureReason.cs" />
-    <Compile Include="Packets\compiled\LoginPacket.cs" />
-    <Compile Include="Packets\compiled\LoginResponsePacket.cs" />
-    <Compile Include="Packets\compiled\UserSyncPacket.cs" />
-    <Compile Include="Packets\compiled\UserUpdatePacket.cs" />
-    <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="ServerLoginEventArgs.cs" />
-    <Compile Include="ServerUserManager.cs" />
-    <Compile Include="ImmutableUser.cs" />
-    <Compile Include="UserCreatedEventArgs.cs" />
-    <Compile Include="UserDisplayNameChangedEventArgs.cs" />
-    <Compile Include="UserLoginStateChangedEventArgs.cs" />
-    <Compile Include="UserManager.cs" />
-    <Compile Include="UserNoLongerExistsException.cs" />
-    <Compile Include="Users\compiled\User.cs" />
-    <Compile Include="Users\compiled\UserStore.cs" />
-  </ItemGroup>
   <ItemGroup>
     <Content Include="Packets\LoginFailureReason.proto" />
     <Content Include="Packets\LoginPacket.proto" />
@@ -64,32 +13,18 @@
     <Content Include="Packets\UserUpdatePacket.proto" />
     <Content Include="Users\User.proto" />
     <Content Include="Users\UserStore.proto" />
-    <None Include="compile-proto.sh" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\Dependencies\protobuf\csharp\src\Google.Protobuf\Google.Protobuf.csproj">
-      <Project>{d5bbfa59-db31-40f8-a8bf-7333be984316}</Project>
-      <Name>Google.Protobuf</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\Authentication\Authentication.csproj">
-      <Project>{e983d5c7-a573-44e4-a8bb-d5a9d78ea538}</Project>
-      <Name>Authentication</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\Connections\Connections.csproj">
-      <Project>{38cb6bed-e751-42fe-a847-c0ddd482ac62}</Project>
-      <Name>Connections</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\Utils\Utils.csproj">
-      <Project>{b6ff1583-c75a-42c1-9b75-2b16215a0cf7}</Project>
-      <Name>Utils</Name>
-    </ProjectReference>
+    <ProjectReference Include="..\Authentication\Authentication.csproj" />
+    <ProjectReference Include="..\Connections\Connections.csproj" />
+    <ProjectReference Include="..\Utils\Utils.csproj" />
   </ItemGroup>
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
-         Other similar extension points exist, see Microsoft.Common.targets.
-    <Target Name="BeforeBuild">
-    </Target>
-    <Target Name="AfterBuild">
-    </Target>
-    -->
+  <ItemGroup>
+    <PackageReference Include="Google.Protobuf" />
+    <PackageReference Include="LiteNetLib" />
+    <PackageReference Include="System.Buffers" />
+    <PackageReference Include="System.Memory" />
+    <PackageReference Include="System.Numerics.Vectors" />
+    <PackageReference Include="System.Runtime.CompilerServices.Unsafe" />
+  </ItemGroup>
 </Project>
