@@ -142,6 +142,15 @@ namespace PhinixClient
             set => collapseBlockedUsers = value;
         }
 
+        private bool originalVerboseLogging;
+        private bool verboseLogging;
+
+        public bool VerboseLogging
+        {
+            get => verboseLogging;
+            set => verboseLogging = value;
+        }
+
         /// <inheritdoc/>
         public bool IsChanged
         {
@@ -163,10 +172,10 @@ namespace PhinixClient
                        !blockedUsers.SequenceEqual(originalBlockedUsers) ||
                        migrated != originalMigrated ||
                        dropCurrentMap != originalDropCurrentMap ||
-                       collapseBlockedUsers != originalCollapseBlockedUsers;
+                       collapseBlockedUsers != originalCollapseBlockedUsers ||
+                       VerboseLogging!=originalVerboseLogging;
             }
         }
-
         #endregion
 
         #region Constructors
@@ -193,7 +202,7 @@ namespace PhinixClient
 
             originalBlockedUsers = new HashSet<string>();
             blockedUsers = new HashSet<string>();
-
+            VerboseLogging = false;
             SetOriginalValues();
         }
 
@@ -220,7 +229,7 @@ namespace PhinixClient
             Scribe_Collections.Look(ref blockedUsers, "blockedUsers", LookMode.Value);
             Scribe_Values.Look(ref dropCurrentMap, "dropCurrentMap", false);
             Scribe_Values.Look(ref collapseBlockedUsers, "collapseBlockedUsers", true);
-
+            Scribe_Values.Look(ref verboseLogging,"verboseLogging",false);
             // Prevent scribe from interpreting a missing value as null
             if (blockedUsers is null) blockedUsers = new HashSet<string>();
         }
@@ -290,6 +299,7 @@ namespace PhinixClient
 
             originalBlockedUsers.Clear();
             originalBlockedUsers.AddRange(blockedUsers);
+            originalVerboseLogging =VerboseLogging;
         }
 
         #endregion

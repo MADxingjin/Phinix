@@ -186,25 +186,25 @@ namespace PhinixClient
             };
             userManager.OnUserDisplayNameChanged += (sender, args) =>
             {
-                if (Prefs.DevMode) Verse.Log.Message(string.Format("User with UUID {0} changed their display name from \"{1}\" to \"{2}\"", args.Uuid, args.OldDisplayName, args.NewDisplayName));
+                if (Prefs.DevMode && Settings.VerboseLogging) Verse.Log.Message(string.Format("User with UUID {0} changed their display name from \"{1}\" to \"{2}\"", args.Uuid, args.OldDisplayName, args.NewDisplayName));
             };
             userManager.OnUserLoggedIn += (sender, args) =>
             {
-                if (Prefs.DevMode) Verse.Log.Message(string.Format("User {0} logged in", args.Uuid));
+                if (Prefs.DevMode && Settings.VerboseLogging) Verse.Log.Message(string.Format("User {0} logged in", args.Uuid));
             };
             userManager.OnUserLoggedOut += (sender, args) =>
             {
-                if (Prefs.DevMode) Verse.Log.Message(string.Format("User {0} logged out", args.Uuid));
+                if (Prefs.DevMode && Settings.VerboseLogging) Verse.Log.Message(string.Format("User {0} logged out", args.Uuid));
             };
             userManager.OnUserCreated += (sender, args) =>
             {
-                if (Prefs.DevMode) Verse.Log.Message(string.Format("New user created: {0} ({1}) - {2}ogged in", args.DisplayName, args.Uuid, args.LoggedIn ? "L" : "Not l"));
+                if (Prefs.DevMode && Settings.VerboseLogging) Verse.Log.Message(string.Format("New user created: {0} ({1}) - {2}ogged in", args.DisplayName, args.Uuid, args.LoggedIn ? "L" : "Not l"));
             };
 
             // Subscribe to chat events
             chat.OnChatMessageReceived += (sender, args) =>
             {
-                if (Prefs.DevMode) Verse.Log.Message("Received chat message from UUID " + args.Message.SenderUuid);
+                if (Prefs.DevMode && Settings.VerboseLogging) Verse.Log.Message("Received chat message from UUID " + args.Message.SenderUuid);
 
                 // Check if the message wasn't ours, chat noises are enabled, and if we are in-game before playing a sound
                 if (args.Message.SenderUuid != Uuid && Settings.PlayNoiseOnMessageReceived && Current.Game != null && !Settings.BlockedUsers.Contains(args.Message.SenderUuid))
@@ -459,6 +459,14 @@ namespace PhinixClient
             listing.CheckboxLabeled("Phinix_modSettings_dropCurrentMap".Translate(), ref dropCurrentMap);
             Settings.DropCurrentMap = dropCurrentMap;
 
+            //Verbose logging is only available to dev mode
+            if (Prefs.DevMode)
+            {
+                bool verboseLogging = Settings.VerboseLogging;
+                listing.CheckboxLabeled("Phinix_modSettings_VerboseLogging".Translate(),ref verboseLogging);
+                Settings.VerboseLogging= verboseLogging;
+            }
+
             listing.End();
         }
 
@@ -628,7 +636,7 @@ namespace PhinixClient
             switch (args.LogLevel)
             {
                 case LogLevel.DEBUG:
-                    if (Prefs.DevMode) Verse.Log.Message(args.Message);
+                    if (Prefs.DevMode && Settings.VerboseLogging) Verse.Log.Message(args.Message);
                     break;
                 case LogLevel.WARNING:
                     Verse.Log.Warning(args.Message);
